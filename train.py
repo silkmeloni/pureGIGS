@@ -426,7 +426,14 @@ def training(
             # Progress bar
             # ema_loss_for_log = 0.4 * loss.item() + 0.6 * ema_loss_for_log
             if iteration % 10 == 0:
-                progress_bar.set_postfix({"Loss": f"{loss.item():.{7}f}"})
+                normal_loss_val = 0
+                if isinstance(normal_loss, torch.Tensor):
+                    normal_loss_val = normal_loss.item()
+
+                progress_bar.set_postfix({
+                    "Loss": f"{loss.item():.{7}f}",
+                    "norm": f"{normal_loss_val:.{5}f}",
+                })
                 progress_bar.update(10)
                 
             if (iteration in saving_iterations):
